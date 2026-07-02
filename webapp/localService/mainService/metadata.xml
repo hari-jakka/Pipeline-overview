@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4-dev.boels.com:443/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZXPAP0001A_SRV" xml:lang="nl" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="User" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UserName"/>
+                </Key>
+                <Property Name="UserName" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Depot" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TopdeskIncident" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="TicketNumber"/>
+                </Key>
+                <Property Name="TicketNumber" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Topdesk Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IncidentType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Incident type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedAt" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Gecreëerd op" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UpdatedAt" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Gewijzigd op" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Depot" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Klant" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vbeln" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="SD-document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Posnr" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Positie" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="FunctionReturn" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Delivery"/>
+                    <PropertyRef Name="DeliveryPosnr"/>
+                </Key>
+                <Property Name="Delivery" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Levering" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DeliveryPosnr" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Positie" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Success" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Success" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Message" Type="Edm.String" Nullable="false" MaxLength="220" sap:unicode="false" sap:label="Meldingstekst" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ObjectId"/>
+                    <PropertyRef Name="ObjectType"/>
+                </Key>
+                <Property Name="ObjectId" Type="Edm.String" Nullable="false" MaxLength="70" sap:unicode="false" sap:label="Instance-ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjectType" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Objecttype" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjectCat" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Objectcategorie" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DocumentId" Type="Edm.String" Nullable="false" MaxLength="36" sap:unicode="false" sap:label="Document-ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Bestandsnaam" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="MIME-type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Creator" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Gecreëerd door" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatorName" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Auteur" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedOn" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Timestamp" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="UserDepot" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Kunnr"/>
+                </Key>
+                <Property Name="DepotName" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Naam" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Username" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Gebruikersnaam" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="City" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Plaats" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Kunnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Klant" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Address" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Straat/huisnr." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Naam 1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PostalCode" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Postcode" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="InsphireCode" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Externe ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Land/regio" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="InshpireName" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Character 100" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="DelNoteAttach" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ObjectId"/>
+                    <PropertyRef Name="DocumentId"/>
+                </Key>
+                <Property Name="ObjectId" Type="Edm.String" Nullable="false" MaxLength="70" sap:unicode="false" sap:label="Instance-ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjectType" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Objecttype" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjectCat" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Objectcategorie" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DocumentId" Type="Edm.String" Nullable="false" MaxLength="36" sap:unicode="false" sap:label="Document-ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Bestandsnaam" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="MIME-type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Creator" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Gecreëerd door" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatorName" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Auteur" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedOn" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Timestamp" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="I_Supplier_VHType" sap:label="Leverancier" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Supplier"/>
+                </Key>
+                <Property Name="Supplier" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="SupplierName" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier/crediteur"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="AuthorizationGroup" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Bevoegdheid" sap:quickinfo="Bevoegdheidsgroep"/>
+                <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Rekeninggroep" sap:quickinfo="Rekeninggroep crediteur"/>
+                <Property Name="IsBusinessPurposeCompleted" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Doel voltooid" sap:quickinfo="Teken voor afgehandeld bedrijfsdoel"/>
+            </EntityType>
+            <EntityType Name="ZCDS_COMPOSED_ITEMSType" sap:label="Composed Items" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrder"/>
+                    <PropertyRef Name="SalesOrderPosition"/>
+                </Key>
+                <Property Name="SalesOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Verkoopdocument"/>
+                <Property Name="SalesOrderPosition" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie" sap:quickinfo="Verkoopdocumentpositie"/>
+                <Property Name="UpperPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Bovenliggende pos." sap:quickinfo="Bovenliggende positie bij stuklijststructuren"/>
+                <Property Name="Material" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Artikel" sap:quickinfo="Artikelnummer"/>
+                <Property Name="MaterialName" Type="Edm.String" MaxLength="40" sap:label="Artikelomschrijving"/>
+                <Property Name="CumOrderQuantity" Type="Edm.Decimal" Precision="15" Scale="3" sap:label="Orderhoeveelheid" sap:quickinfo="Gecumuleerde orderhoevh in VEh"/>
+                <Property Name="ComponentOrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Componenthoeveelheid"/>
+                <Property Name="OrderUnit" Type="Edm.String" MaxLength="3" sap:label="Basishoevh.eenheid" sap:quickinfo="Basishoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier (ZLEMA)"/>
+                <Property Name="Make" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Merk (ZLEMA)"/>
+                <Property Name="Model" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Model (ZLEMA)"/>
+                <Property Name="BulkMaterial" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="TRUE" sap:quickinfo="Geg.element van domain BOOLE: TRUE (='X') en FALSE (=' ')"/>
+                <Property Name="QuestionStatus" Type="Edm.String" MaxLength="7"/>
+            </EntityType>
+            <EntityType Name="ZCDS_DELIVERY_SUBGROUP_SUGGESTType" sap:label="Subgroup suggestions based on delivery" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SubGroup"/>
+                </Key>
+                <Property Name="SubGroup" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Subgroep"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Opdrachtgever"/>
+            </EntityType>
+            <EntityType Name="ZCDS_HISTORY_GRType" sap:label="Posting history GR app" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DeliveryDocument"/>
+                    <PropertyRef Name="DeliveryPosition"/>
+                    <PropertyRef Name="Postingnr"/>
+                </Key>
+                <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Levering"/>
+                <Property Name="DeliveryPosition" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie" sap:quickinfo="Leveringspositie"/>
+                <Property Name="Postingnr" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="NonNegative" sap:label="Indelingsnummer"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="DeliveryPos" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative"/>
+                <Property Name="POPos" Type="Edm.String" MaxLength="5"/>
+                <Property Name="ReceivedQuantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="UoM" Type="Edm.String" MaxLength="3" sap:label="Verkoophoevh.eenheid" sap:quickinfo="Verkoophoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="PostingDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Gecreëerd op" sap:quickinfo="Datum waarop record is toegevoegd"/>
+                <Property Name="PostingTime" Type="Edm.Time" Precision="0" sap:label="Tijdstip" sap:quickinfo="Invoertijd"/>
+                <Property Name="Cancellation" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Storneren"/>
+                <Property Name="PostingStatus" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Status"/>
+                <Property Name="PostedBy" Type="Edm.String" MaxLength="25" sap:label="Doc.koptekst"/>
+                <Property Name="MaterialDocument" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Artikeldocument" sap:quickinfo="Nummer artikeldocument"/>
+                <Property Name="MaterialDocYear" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Artikeldocumentjaar"/>
+                <Property Name="DocumentCat" Type="Edm.String" MaxLength="4" sap:label="SD-documenttype" sap:quickinfo="Type SD-document"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Depot"/>
+            </EntityType>
+            <EntityType Name="ZCDS_HISTORY_GR_DETAILSType" sap:label="Posting history GR app item details" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DeliveryDocument"/>
+                    <PropertyRef Name="DeliveryPosition"/>
+                    <PropertyRef Name="Postingnr"/>
+                </Key>
+                <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Levering"/>
+                <Property Name="DeliveryPosition" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie" sap:quickinfo="Leveringspositie"/>
+                <Property Name="Postingnr" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="NonNegative" sap:label="Indelingsnummer"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Depot"/>
+                <Property Name="DocumentCat" Type="Edm.String" MaxLength="4" sap:label="SD-documenttype" sap:quickinfo="Type SD-document"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="Material" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Artikel" sap:quickinfo="Artikelnummer"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Korte tekst"/>
+                <Property Name="Subgroup" Type="Edm.String" MaxLength="30" sap:label="Subgroep"/>
+                <Property Name="SupplierBatch" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Leveranciercharge" sap:quickinfo="Chargenr. leverancier"/>
+                <Property Name="ReceivedQuantity" Type="Edm.Decimal" Precision="18" Scale="3"/>
+                <Property Name="UoM" Type="Edm.String" MaxLength="3" sap:label="Verkoophoevh.eenheid" sap:quickinfo="Verkoophoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="Cancellation" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Storneren"/>
+                <Property Name="PostingDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Gecreëerd op" sap:quickinfo="Datum waarop record is toegevoegd"/>
+                <Property Name="PostingTime" Type="Edm.Time" Precision="0" sap:label="Tijdstip" sap:quickinfo="Invoertijd"/>
+                <Property Name="PostingStatus" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Status"/>
+                <Property Name="PostedBy" Type="Edm.String" MaxLength="25" sap:label="Doc.koptekst"/>
+                <Property Name="GRstatus" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Ontvangststatus"/>
+                <Property Name="DLV_QTY" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Werkl.hoevh. in MEh" sap:quickinfo="Werkelijke leveringshoeveelheden in magazijneenheden"/>
+                <Property Name="GR_QTY" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Ontvangsthoeveelheid"/>
+                <Property Name="Open_GR_Qty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+                <Property Name="GA_QTY" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Acceptatiehoevh." sap:quickinfo="Acceptatiehoeveelheid"/>
+                <Property Name="Storno_QTY" Type="Edm.Decimal" Precision="14" Scale="3"/>
+            </EntityType>
+            <EntityType Name="ZCDS_SUBGROUP_SUGGESTType" sap:label="Subgroup suggestions" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Subgroup"/>
+                </Key>
+                <Property Name="Subgroup" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Subgroep"/>
+            </EntityType>
+            <EntityType Name="ZCDS_TOPDESK_TICKETSType" sap:label="List of Topdesk ticket references" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="TicketNumber"/>
+                </Key>
+                <Property Name="TicketNumber" Type="Edm.String" Nullable="false" MaxLength="100" sap:display-format="UpperCase" sap:label="Topdesk Number" sap:quickinfo="Topdesk Ticket Number"/>
+                <Property Name="TicketID" Type="Edm.String" MaxLength="128" sap:display-format="UpperCase" sap:label="Topdesk incident ID"/>
+                <Property Name="CreatedAt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Gecreëerd op" sap:quickinfo="Datum waarop record is toegevoegd"/>
+                <Property Name="UpdatedAt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Gewijzigd op" sap:quickinfo="Datum van laatste wijziging"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="50" sap:label="Status" sap:quickinfo="Topdesk Ticket Status"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Klant" sap:quickinfo="Klantnummer"/>
+                <Property Name="Delivery" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="SD-document" sap:quickinfo="SD-documentnummer"/>
+                <Property Name="DeliveryPosnr" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie (SD)" sap:quickinfo="Positienummer van verkoopdocument"/>
+                <Property Name="IncidentType" Type="Edm.String" MaxLength="2" sap:label="Incident type"/>
+                <Property Name="Subject" Type="Edm.String" MaxLength="50" sap:label="Omschrijving" sap:quickinfo="Tekstveld"/>
+                <Property Name="URL" Type="Edm.String" MaxLength="228"/>
+            </EntityType>
+            <EntityType Name="ZOPEN_DELIVERY_OVERVIEWType" sap:label="Delivery for AP01" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DeliveryDocument"/>
+                    <PropertyRef Name="DeliveryPosition"/>
+                </Key>
+                <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Levering"/>
+                <Property Name="DeliveryPosition" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie" sap:quickinfo="Leveringspositie"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Opdrachtgever"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="DeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Leveringstermijn"/>
+                <Property Name="MaterialNumber" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Artikel" sap:quickinfo="Artikelnummer"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Artikelomschrijving"/>
+                <Property Name="DeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Werkl.hoevh. in MEh" sap:quickinfo="Werkelijke leveringshoeveelheden in magazijneenheden"/>
+                <Property Name="UoM" Type="Edm.String" MaxLength="3" sap:label="Basishoevh.eenheid" sap:quickinfo="Basishoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="ReceivedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Ontvangsthoeveelheid"/>
+                <Property Name="DeliveryNotePresent" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Afleveringsbewijs" sap:quickinfo="Nummer van extern afleveringsbewijs"/>
+                <Property Name="Damage" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Schade"/>
+                <Property Name="DamageRemark" Type="Edm.String" MaxLength="50" sap:label="Tekst" sap:quickinfo="Positietekst"/>
+                <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Referentiedocument" sap:quickinfo="Documentnummer van referentiedocument"/>
+                <Property Name="PurchaseOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Referentieoper.pos." sap:quickinfo="Positienummer van referentieoperatiepositie"/>
+                <Property Name="OpenGRQuantity" Type="Edm.Decimal" Precision="14" Scale="3"/>
+                <Property Name="OpenGAQuantity" Type="Edm.Decimal" Precision="14" Scale="3"/>
+                <Property Name="ProcessedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Acceptatiehoevh." sap:quickinfo="Acceptatiehoeveelheid"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Ontvangststatus"/>
+                <Property Name="SupplierSerialnumber" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Leveranciercharge" sap:quickinfo="Chargenr. leverancier"/>
+                <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Verkoopdocument"/>
+                <Property Name="SalesOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative"/>
+                <Property Name="ProcessIndicator" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Bulk/Uniek"/>
+                <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9" sap:display-format="UpperCase" sap:label="Goederengroep"/>
+                <Property Name="SubGroup" Type="Edm.String" MaxLength="30" sap:label="Subgroep"/>
+                <Property Name="DeliveryType" Type="Edm.String" MaxLength="4" sap:label="SD-documenttype" sap:quickinfo="Type SD-document"/>
+                <Property Name="BulkDelivery" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="TRUE" sap:quickinfo="Geg.element van domain BOOLE: TRUE (='X') en FALSE (=' ')"/>
+                <Property Name="HasComposedItems" Type="Edm.String" MaxLength="1"/>
+                <Property Name="bktxt" Type="Edm.String" MaxLength="100"/>
+                <Property Name="Make" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Merk"/>
+                <Property Name="Model" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Model"/>
+                <Property Name="MakeText" Type="Edm.String" MaxLength="40" sap:label="Merk Omschrijving"/>
+                <Property Name="ModelText" Type="Edm.String" MaxLength="40" sap:label="Model Omschrijving"/>
+                <Property Name="grsta" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Ontvangststatus"/>
+                <Property Name="gasta" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Acceptatiestatus"/>
+                <Property Name="Overdue" Type="Edm.Int32"/>
+                <Property Name="POCreatedBy" Type="Edm.String" MaxLength="30" sap:label="Aangemaakt door"/>
+                <Property Name="EquipmentNr" Type="Edm.String" MaxLength="30" sap:label="Equipment number"/>
+                <NavigationProperty Name="to_Tickets" Relationship="ZXPAP0001A_SRV.assoc_73DA1DB706702417EA38A07BB56DCBE2" FromRole="FromRole_assoc_73DA1DB706702417EA38A07BB56DCBE2" ToRole="ToRole_assoc_73DA1DB706702417EA38A07BB56DCBE2"/>
+            </EntityType>
+            <EntityType Name="ZOPEN_DELIVERY_OVERVIEW_GAType" sap:label="Overview of open deliveries in GA" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DeliveryDocument"/>
+                    <PropertyRef Name="DeliveryPosition"/>
+                </Key>
+                <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Levering"/>
+                <Property Name="DeliveryPosition" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie" sap:quickinfo="Leveringspositie"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Opdrachtgever"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="DeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Leveringstermijn"/>
+                <Property Name="MaterialNumber" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Artikel" sap:quickinfo="Artikelnummer"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Artikelomschrijving"/>
+                <Property Name="DeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Werkl.hoevh. in MEh" sap:quickinfo="Werkelijke leveringshoeveelheden in magazijneenheden"/>
+                <Property Name="OpenQuantity" Type="Edm.Decimal" Precision="14" Scale="3"/>
+                <Property Name="ProcessedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Acceptatiehoevh." sap:quickinfo="Acceptatiehoeveelheid"/>
+                <Property Name="UoM" Type="Edm.String" MaxLength="3" sap:label="Basishoevh.eenheid" sap:quickinfo="Basishoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="ReceivedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Ontvangsthoeveelheid"/>
+                <Property Name="DeliveryNotePresent" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Afleveringsbewijs" sap:quickinfo="Nummer van extern afleveringsbewijs"/>
+                <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Referentiedocument" sap:quickinfo="Documentnummer van referentiedocument"/>
+                <Property Name="PurchaseOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Referentieoper.pos." sap:quickinfo="Positienummer van referentieoperatiepositie"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Ontvangststatus"/>
+                <Property Name="SupplierSerialnumber" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Leveranciercharge" sap:quickinfo="Chargenr. leverancier"/>
+                <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Verkoopdocument"/>
+                <Property Name="SalesOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative"/>
+                <Property Name="ProcessIndicator" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Bulk/Uniek"/>
+                <Property Name="SubGroup" Type="Edm.String" MaxLength="30" sap:label="Subgroep"/>
+                <Property Name="DeliveryType" Type="Edm.String" MaxLength="4" sap:label="SD-documenttype" sap:quickinfo="Type SD-document"/>
+                <Property Name="bktxt" Type="Edm.String" MaxLength="100"/>
+                <Property Name="Make" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Merk"/>
+                <Property Name="Model" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Model"/>
+                <Property Name="MakeText" Type="Edm.String" MaxLength="40" sap:label="Merk Omschrijving"/>
+                <Property Name="ModelText" Type="Edm.String" MaxLength="40" sap:label="Model Omschrijving"/>
+                <Property Name="BulkDelivery" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="TRUE" sap:quickinfo="Geg.element van domain BOOLE: TRUE (='X') en FALSE (=' ')"/>
+                <NavigationProperty Name="to_ComposedItems" Relationship="ZXPAP0001A_SRV.assoc_D77969151ED338ACFC5B1252492D0B77" FromRole="FromRole_assoc_D77969151ED338ACFC5B1252492D0B77" ToRole="ToRole_assoc_D77969151ED338ACFC5B1252492D0B77"/>
+                <NavigationProperty Name="to_DelNoteImage" Relationship="ZXPAP0001A_SRV.assoc_F95579A05BCE92ABE5767AF2AD0E7C08" FromRole="FromRole_assoc_F95579A05BCE92ABE5767AF2AD0E7C08" ToRole="ToRole_assoc_F95579A05BCE92ABE5767AF2AD0E7C08"/>
+                <NavigationProperty Name="to_Tickets" Relationship="ZXPAP0001A_SRV.assoc_5307C70020FBB9F4E2D40438F6DBE25D" FromRole="FromRole_assoc_5307C70020FBB9F4E2D40438F6DBE25D" ToRole="ToRole_assoc_5307C70020FBB9F4E2D40438F6DBE25D"/>
+            </EntityType>
+            <EntityType Name="ZOPEN_DELIVERY_OVERVIEW_GRType" sap:label="Ovverview of open deliveries in GR" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DeliveryDocument"/>
+                    <PropertyRef Name="DeliveryPosition"/>
+                </Key>
+                <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Levering"/>
+                <Property Name="DeliveryPosition" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie" sap:quickinfo="Leveringspositie"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Opdrachtgever"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="DeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Leveringstermijn"/>
+                <Property Name="MaterialNumber" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Artikel" sap:quickinfo="Artikelnummer"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Artikelomschrijving"/>
+                <Property Name="DeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Werkl.hoevh. in MEh" sap:quickinfo="Werkelijke leveringshoeveelheden in magazijneenheden"/>
+                <Property Name="OpenQuantity" Type="Edm.Decimal" Precision="14" Scale="3"/>
+                <Property Name="UoM" Type="Edm.String" MaxLength="3" sap:label="Basishoevh.eenheid" sap:quickinfo="Basishoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="ReceivedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Ontvangsthoeveelheid"/>
+                <Property Name="DeliveryNotePresent" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Afleveringsbewijs" sap:quickinfo="Nummer van extern afleveringsbewijs"/>
+                <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Referentiedocument" sap:quickinfo="Documentnummer van referentiedocument"/>
+                <Property Name="PurchaseOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Referentieoper.pos." sap:quickinfo="Positienummer van referentieoperatiepositie"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Ontvangststatus"/>
+                <Property Name="SupplierSerialnumber" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Leveranciercharge" sap:quickinfo="Chargenr. leverancier"/>
+                <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Verkoopdocument"/>
+                <Property Name="SalesOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative"/>
+                <Property Name="ProcessIndicator" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Bulk/Uniek"/>
+                <Property Name="SubGroup" Type="Edm.String" MaxLength="30" sap:label="Subgroep"/>
+                <Property Name="DeliveryType" Type="Edm.String" MaxLength="4" sap:label="SD-documenttype" sap:quickinfo="Type SD-document"/>
+                <Property Name="HasComposedItems" Type="Edm.String" MaxLength="1"/>
+                <Property Name="bktxt" Type="Edm.String" MaxLength="100"/>
+                <Property Name="grsta" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Ontvangststatus"/>
+                <Property Name="Incident02" Type="Edm.String" MaxLength="1"/>
+                <Property Name="Incident03" Type="Edm.String" MaxLength="1"/>
+                <Property Name="IsBlocked" Type="Edm.String" MaxLength="1"/>
+                <Property Name="Overdue" Type="Edm.Int32"/>
+                <Property Name="POCreatedBy" Type="Edm.String" MaxLength="30" sap:label="Aangemaakt door"/>
+                <Property Name="EquipmentNr" Type="Edm.String" MaxLength="30" sap:label="Equipment number"/>
+                <NavigationProperty Name="to_ComposedItems" Relationship="ZXPAP0001A_SRV.assoc_EBB0FA74C430DABD90AFEB2CE413F2C6" FromRole="FromRole_assoc_EBB0FA74C430DABD90AFEB2CE413F2C6" ToRole="ToRole_assoc_EBB0FA74C430DABD90AFEB2CE413F2C6"/>
+                <NavigationProperty Name="to_DelNoteImage" Relationship="ZXPAP0001A_SRV.assoc_0B2384D3C3A285AA70A356A309F19D31" FromRole="FromRole_assoc_0B2384D3C3A285AA70A356A309F19D31" ToRole="ToRole_assoc_0B2384D3C3A285AA70A356A309F19D31"/>
+                <NavigationProperty Name="to_History" Relationship="ZXPAP0001A_SRV.assoc_B57A025FF43070F7ADBAE8F21E9434D2" FromRole="FromRole_assoc_B57A025FF43070F7ADBAE8F21E9434D2" ToRole="ToRole_assoc_B57A025FF43070F7ADBAE8F21E9434D2"/>
+                <NavigationProperty Name="to_Tickets" Relationship="ZXPAP0001A_SRV.assoc_E046386B7B10D4936123C41ADA4F29F3" FromRole="FromRole_assoc_E046386B7B10D4936123C41ADA4F29F3" ToRole="ToRole_assoc_E046386B7B10D4936123C41ADA4F29F3"/>
+            </EntityType>
+            <EntityType Name="ZOPEN_PIPELINE_OVERVIEWType" sap:label="Open Pipeline / Purchase Orders / Sales Orders / Deliveries" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="OrderDoc"/>
+                    <PropertyRef Name="OrderDocItem"/>
+                </Key>
+                <Property Name="OrderDoc" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Inkoopdocument" sap:quickinfo="Documentnummer van inkoopdocument"/>
+                <Property Name="OrderDocItem" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Klant"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Gecreëerd door" sap:quickinfo="Naam van de medewerker die het object heeft toegevoegd"/>
+                <Property Name="CreatedOn" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Gecreëerd op" sap:quickinfo="Datum waarop record is toegevoegd"/>
+                <Property Name="Material" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Artikel" sap:quickinfo="Artikelnummer"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Korte tekst"/>
+                <Property Name="OpenQty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+                <Property Name="UoM" Type="Edm.String" MaxLength="3" sap:label="Bestelhoevh.eenheid" sap:quickinfo="Bestelhoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="ExpectedDlvDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Leveringsdatum" sap:quickinfo="Leveringsdatum van de positie"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="15"/>
+                <Property Name="ReferenceDocument" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Referentiedocument" sap:quickinfo="Documentnummer van referentiedocument"/>
+                <Property Name="ReferenceDocumentItem" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Referentieoper.pos." sap:quickinfo="Positienummer van referentieoperatiepositie"/>
+                <Property Name="Subgroup" Type="Edm.String" MaxLength="70" sap:label="Kenmerkwaarde"/>
+            </EntityType>
+            <EntityType Name="ZXPA0001_DEPOTSType" sap:label="List of depots" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Depot"/>
+                </Key>
+                <Property Name="Depot" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Klant" sap:quickinfo="Klantnummer"/>
+                <Property Name="DepotName" Type="Edm.String" MaxLength="25" sap:display-format="UpperCase" sap:label="Naam" sap:quickinfo="Zoekbegrip voor matchcode-gebruik"/>
+                <Property Name="City" Type="Edm.String" MaxLength="35" sap:label="Plaats"/>
+                <Property Name="Address" Type="Edm.String" MaxLength="35" sap:label="Straat" sap:quickinfo="Straat en huisnummer"/>
+                <Property Name="PostalCode" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Postcode"/>
+                <Property Name="Country" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Land" sap:quickinfo="Landcode"/>
+                <Property Name="ShopNr" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Externe ID"/>
+                <Property Name="Search1" Type="Edm.String" MaxLength="35"/>
+                <Property Name="Search" Type="Edm.String" MaxLength="38"/>
+            </EntityType>
+            <EntityType Name="ZXPAP0001_DeliveryType" sap:label="Delivery for AP01" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DeliveryDocument"/>
+                    <PropertyRef Name="DeliveryPosition"/>
+                </Key>
+                <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Levering"/>
+                <Property Name="DeliveryPosition" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Positie" sap:quickinfo="Leveringspositie"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Opdrachtgever"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="DeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Leveringstermijn"/>
+                <Property Name="Overdue" Type="Edm.Int32"/>
+                <Property Name="MaterialNumber" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Artikel" sap:quickinfo="Artikelnummer"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Artikelomschrijving"/>
+                <Property Name="DeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Werkl.hoevh. in MEh" sap:quickinfo="Werkelijke leveringshoeveelheden in magazijneenheden"/>
+                <Property Name="UoM" Type="Edm.String" MaxLength="3" sap:label="Basishoevh.eenheid" sap:quickinfo="Basishoeveelheidseenheid" sap:semantics="unit-of-measure"/>
+                <Property Name="ReceivedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Ontvangsthoeveelheid"/>
+                <Property Name="OpenQuantity" Type="Edm.Decimal" Precision="14" Scale="3"/>
+                <Property Name="DeliveryNotePresent" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Afleveringsbewijs" sap:quickinfo="Nummer van extern afleveringsbewijs"/>
+                <Property Name="Damage" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Schade"/>
+                <Property Name="DamageRemark" Type="Edm.String" MaxLength="50" sap:label="Tekst" sap:quickinfo="Positietekst"/>
+                <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Referentiedocument" sap:quickinfo="Documentnummer van referentiedocument"/>
+                <Property Name="PurchaseOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Referentieoper.pos." sap:quickinfo="Positienummer van referentieoperatiepositie"/>
+                <Property Name="SupplierSerialnumber" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Leveranciercharge" sap:quickinfo="Chargenr. leverancier"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Ontvangststatus"/>
+                <Property Name="wbstk" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Goed.bewegingsstatus" sap:quickinfo="Goederenbewegingsstatus (alle posities)"/>
+                <Property Name="gbstk" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Totaalstatus" sap:quickinfo="Totaalbewerkingsstatus (kop/alle posities)"/>
+                <Property Name="bktxt" Type="Edm.String" MaxLength="100"/>
+                <Property Name="pdstk" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="LOB-status" sap:quickinfo="LOB-status op kopniveau"/>
+                <Property Name="SubGroup" Type="Edm.String" MaxLength="30" sap:label="Subgroep"/>
+                <Property Name="NotifDamage" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Verbindingsveld" sap:quickinfo="Verbindingsveld voor view-query"/>
+                <Property Name="NotifNumberDamage" Type="Edm.String" MaxLength="1"/>
+                <Property Name="NotifDamage2" Type="Edm.String" MaxLength="1"/>
+                <Property Name="NotifNumberDamageCustomerRef" Type="Edm.String" MaxLength="1"/>
+                <Property Name="NotifNumberDamageDescription" Type="Edm.String" MaxLength="1"/>
+                <Property Name="NotifPackingSlip" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Verbindingsveld" sap:quickinfo="Verbindingsveld voor view-query"/>
+                <Property Name="NotifNumberPackingSlip" Type="Edm.String" MaxLength="1"/>
+                <Property Name="NotifNumberPSlipCustomerRef" Type="Edm.String" MaxLength="1"/>
+                <Property Name="NotifNumberPSlipDescription" Type="Edm.String" MaxLength="1"/>
+                <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" sap:display-format="NonNegative"/>
+                <Property Name="SalesOrderPosition" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative"/>
+                <Property Name="DeliveryType" Type="Edm.String" MaxLength="4" sap:label="SD-documenttype" sap:quickinfo="Type SD-document"/>
+                <Property Name="ProcessIndicator" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Bulk/Uniek"/>
+                <NavigationProperty Name="to_ComposedItems" Relationship="ZXPAP0001A_SRV.assoc_69708D87CA2FF1EEA07DB381EB1B6EA3" FromRole="FromRole_assoc_69708D87CA2FF1EEA07DB381EB1B6EA3" ToRole="ToRole_assoc_69708D87CA2FF1EEA07DB381EB1B6EA3"/>
+                <NavigationProperty Name="to_DelNoteImage" Relationship="ZXPAP0001A_SRV.assoc_7B7397397D4AE1AA567DECEF766CBBA8" FromRole="FromRole_assoc_7B7397397D4AE1AA567DECEF766CBBA8" ToRole="ToRole_assoc_7B7397397D4AE1AA567DECEF766CBBA8"/>
+                <NavigationProperty Name="to_NotifImage" Relationship="ZXPAP0001A_SRV.assoc_CAB23CAB32C584758510631B4E60ACBB" FromRole="FromRole_assoc_CAB23CAB32C584758510631B4E60ACBB" ToRole="ToRole_assoc_CAB23CAB32C584758510631B4E60ACBB"/>
+            </EntityType>
+            <EntityType Name="zxpap0001_DeliveryNote_ImageType" sap:label="Images Delivery Note" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DeliveryNumber"/>
+                    <PropertyRef Name="DocumentId"/>
+                </Key>
+                <Property Name="DeliveryNumber" Type="Edm.String" Nullable="false" MaxLength="70" sap:label="Instance-ID" sap:quickinfo="Instance-ID in BOR-compat. persistente objectreferenties"/>
+                <Property Name="DocumentId" Type="Edm.String" Nullable="false" MaxLength="70" sap:label="Instance-ID" sap:quickinfo="Instance-ID in BOR-compat. persistente objectreferenties"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="50" sap:label="Documenttitel" sap:quickinfo="Korte omschrijving van inhoud"/>
+            </EntityType>
+            <EntityType Name="ZXPAP0001_NOTIFICATION_IMAGEType" sap:label="Images Delivery Note" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="NotificationNumber"/>
+                    <PropertyRef Name="DocumentId"/>
+                </Key>
+                <Property Name="NotificationNumber" Type="Edm.String" Nullable="false" MaxLength="70" sap:label="Instance-ID" sap:quickinfo="Instance-ID in BOR-compat. persistente objectreferenties"/>
+                <Property Name="DocumentId" Type="Edm.String" Nullable="false" MaxLength="70" sap:label="Instance-ID" sap:quickinfo="Instance-ID in BOR-compat. persistente objectreferenties"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="50" sap:label="Documenttitel" sap:quickinfo="Korte omschrijving van inhoud"/>
+            </EntityType>
+            <EntityType Name="ZXPAP0001_SUPPLIER_SUGGESTType" sap:label="Supplier suggest" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Supplier"/>
+                </Key>
+                <Property Name="Supplier" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Leverancier" sap:quickinfo="Rekeningnummer van leverancier"/>
+                <Property Name="SupplierName" Type="Edm.String" MaxLength="35" sap:label="Naam" sap:quickinfo="Naam 1"/>
+                <Property Name="Depot" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Opdrachtgever"/>
+            </EntityType>
+            <ComplexType Name="FReturn">
+                <Property Name="Vbelnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Levering" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Posnr" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Positie" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <Association Name="assoc_69708D87CA2FF1EEA07DB381EB1B6EA3" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZXPAP0001_DeliveryType" Multiplicity="1" Role="FromRole_assoc_69708D87CA2FF1EEA07DB381EB1B6EA3"/>
+                <End Type="ZXPAP0001A_SRV.ZCDS_COMPOSED_ITEMSType" Multiplicity="*" Role="ToRole_assoc_69708D87CA2FF1EEA07DB381EB1B6EA3"/>
+            </Association>
+            <Association Name="assoc_7B7397397D4AE1AA567DECEF766CBBA8" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZXPAP0001_DeliveryType" Multiplicity="1" Role="FromRole_assoc_7B7397397D4AE1AA567DECEF766CBBA8"/>
+                <End Type="ZXPAP0001A_SRV.zxpap0001_DeliveryNote_ImageType" Multiplicity="*" Role="ToRole_assoc_7B7397397D4AE1AA567DECEF766CBBA8"/>
+            </Association>
+            <Association Name="assoc_CAB23CAB32C584758510631B4E60ACBB" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZXPAP0001_DeliveryType" Multiplicity="1" Role="FromRole_assoc_CAB23CAB32C584758510631B4E60ACBB"/>
+                <End Type="ZXPAP0001A_SRV.ZXPAP0001_NOTIFICATION_IMAGEType" Multiplicity="*" Role="ToRole_assoc_CAB23CAB32C584758510631B4E60ACBB"/>
+            </Association>
+            <Association Name="assoc_73DA1DB706702417EA38A07BB56DCBE2" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEWType" Multiplicity="1" Role="FromRole_assoc_73DA1DB706702417EA38A07BB56DCBE2"/>
+                <End Type="ZXPAP0001A_SRV.ZCDS_TOPDESK_TICKETSType" Multiplicity="*" Role="ToRole_assoc_73DA1DB706702417EA38A07BB56DCBE2"/>
+            </Association>
+            <Association Name="assoc_EBB0FA74C430DABD90AFEB2CE413F2C6" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GRType" Multiplicity="1" Role="FromRole_assoc_EBB0FA74C430DABD90AFEB2CE413F2C6"/>
+                <End Type="ZXPAP0001A_SRV.ZCDS_COMPOSED_ITEMSType" Multiplicity="*" Role="ToRole_assoc_EBB0FA74C430DABD90AFEB2CE413F2C6"/>
+            </Association>
+            <Association Name="assoc_0B2384D3C3A285AA70A356A309F19D31" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GRType" Multiplicity="1" Role="FromRole_assoc_0B2384D3C3A285AA70A356A309F19D31"/>
+                <End Type="ZXPAP0001A_SRV.zxpap0001_DeliveryNote_ImageType" Multiplicity="*" Role="ToRole_assoc_0B2384D3C3A285AA70A356A309F19D31"/>
+            </Association>
+            <Association Name="assoc_B57A025FF43070F7ADBAE8F21E9434D2" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GRType" Multiplicity="1" Role="FromRole_assoc_B57A025FF43070F7ADBAE8F21E9434D2"/>
+                <End Type="ZXPAP0001A_SRV.ZCDS_HISTORY_GRType" Multiplicity="*" Role="ToRole_assoc_B57A025FF43070F7ADBAE8F21E9434D2"/>
+            </Association>
+            <Association Name="assoc_E046386B7B10D4936123C41ADA4F29F3" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GRType" Multiplicity="1" Role="FromRole_assoc_E046386B7B10D4936123C41ADA4F29F3"/>
+                <End Type="ZXPAP0001A_SRV.ZCDS_TOPDESK_TICKETSType" Multiplicity="*" Role="ToRole_assoc_E046386B7B10D4936123C41ADA4F29F3"/>
+            </Association>
+            <Association Name="assoc_D77969151ED338ACFC5B1252492D0B77" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GAType" Multiplicity="1" Role="FromRole_assoc_D77969151ED338ACFC5B1252492D0B77"/>
+                <End Type="ZXPAP0001A_SRV.ZCDS_COMPOSED_ITEMSType" Multiplicity="*" Role="ToRole_assoc_D77969151ED338ACFC5B1252492D0B77"/>
+            </Association>
+            <Association Name="assoc_F95579A05BCE92ABE5767AF2AD0E7C08" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GAType" Multiplicity="1" Role="FromRole_assoc_F95579A05BCE92ABE5767AF2AD0E7C08"/>
+                <End Type="ZXPAP0001A_SRV.zxpap0001_DeliveryNote_ImageType" Multiplicity="*" Role="ToRole_assoc_F95579A05BCE92ABE5767AF2AD0E7C08"/>
+            </Association>
+            <Association Name="assoc_5307C70020FBB9F4E2D40438F6DBE25D" sap:content-version="1">
+                <End Type="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GAType" Multiplicity="1" Role="FromRole_assoc_5307C70020FBB9F4E2D40438F6DBE25D"/>
+                <End Type="ZXPAP0001A_SRV.ZCDS_TOPDESK_TICKETSType" Multiplicity="*" Role="ToRole_assoc_5307C70020FBB9F4E2D40438F6DBE25D"/>
+            </Association>
+            <EntityContainer Name="ZXPAP0001A_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="UserSet" EntityType="ZXPAP0001A_SRV.User" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TopdeskIncidentCollection" EntityType="ZXPAP0001A_SRV.TopdeskIncident" sap:content-version="1"/>
+                <EntitySet Name="FunctionReturnCollection" EntityType="ZXPAP0001A_SRV.FunctionReturn" sap:content-version="1"/>
+                <EntitySet Name="AttachmentSet" EntityType="ZXPAP0001A_SRV.Attachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="UserDepotSet" EntityType="ZXPAP0001A_SRV.UserDepot" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="DelNoteAttachSet" EntityType="ZXPAP0001A_SRV.DelNoteAttach" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="I_Supplier_VH" EntityType="ZXPAP0001A_SRV.I_Supplier_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_COMPOSED_ITEMS" EntityType="ZXPAP0001A_SRV.ZCDS_COMPOSED_ITEMSType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_DELIVERY_SUBGROUP_SUGGEST" EntityType="ZXPAP0001A_SRV.ZCDS_DELIVERY_SUBGROUP_SUGGESTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_HISTORY_GR" EntityType="ZXPAP0001A_SRV.ZCDS_HISTORY_GRType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_HISTORY_GR_DETAILS" EntityType="ZXPAP0001A_SRV.ZCDS_HISTORY_GR_DETAILSType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_SUBGROUP_SUGGEST" EntityType="ZXPAP0001A_SRV.ZCDS_SUBGROUP_SUGGESTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_TOPDESK_TICKETS" EntityType="ZXPAP0001A_SRV.ZCDS_TOPDESK_TICKETSType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZOPEN_DELIVERY_OVERVIEW" EntityType="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEWType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZOPEN_DELIVERY_OVERVIEW_GA" EntityType="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GAType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZOPEN_DELIVERY_OVERVIEW_GR" EntityType="ZXPAP0001A_SRV.ZOPEN_DELIVERY_OVERVIEW_GRType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZOPEN_PIPELINE_OVERVIEW" EntityType="ZXPAP0001A_SRV.ZOPEN_PIPELINE_OVERVIEWType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZXPA0001_DEPOTS" EntityType="ZXPAP0001A_SRV.ZXPA0001_DEPOTSType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZXPAP0001_Delivery" EntityType="ZXPAP0001A_SRV.ZXPAP0001_DeliveryType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zxpap0001_DeliveryNote_Image" EntityType="ZXPAP0001A_SRV.zxpap0001_DeliveryNote_ImageType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZXPAP0001_NOTIFICATION_IMAGE" EntityType="ZXPAP0001A_SRV.ZXPAP0001_NOTIFICATION_IMAGEType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZXPAP0001_SUPPLIER_SUGGEST" EntityType="ZXPAP0001A_SRV.ZXPAP0001_SUPPLIER_SUGGESTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_CAB23CAB32C584758510631B4E60ACBB" Association="ZXPAP0001A_SRV.assoc_CAB23CAB32C584758510631B4E60ACBB" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZXPAP0001_Delivery" Role="FromRole_assoc_CAB23CAB32C584758510631B4E60ACBB"/>
+                    <End EntitySet="ZXPAP0001_NOTIFICATION_IMAGE" Role="ToRole_assoc_CAB23CAB32C584758510631B4E60ACBB"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_E046386B7B10D4936123C41ADA4F29F3" Association="ZXPAP0001A_SRV.assoc_E046386B7B10D4936123C41ADA4F29F3" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW_GR" Role="FromRole_assoc_E046386B7B10D4936123C41ADA4F29F3"/>
+                    <End EntitySet="ZCDS_TOPDESK_TICKETS" Role="ToRole_assoc_E046386B7B10D4936123C41ADA4F29F3"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_D77969151ED338ACFC5B1252492D0B77" Association="ZXPAP0001A_SRV.assoc_D77969151ED338ACFC5B1252492D0B77" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW_GA" Role="FromRole_assoc_D77969151ED338ACFC5B1252492D0B77"/>
+                    <End EntitySet="ZCDS_COMPOSED_ITEMS" Role="ToRole_assoc_D77969151ED338ACFC5B1252492D0B77"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_69708D87CA2FF1EEA07DB381EB1B6EA3" Association="ZXPAP0001A_SRV.assoc_69708D87CA2FF1EEA07DB381EB1B6EA3" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZXPAP0001_Delivery" Role="FromRole_assoc_69708D87CA2FF1EEA07DB381EB1B6EA3"/>
+                    <End EntitySet="ZCDS_COMPOSED_ITEMS" Role="ToRole_assoc_69708D87CA2FF1EEA07DB381EB1B6EA3"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_0B2384D3C3A285AA70A356A309F19D31" Association="ZXPAP0001A_SRV.assoc_0B2384D3C3A285AA70A356A309F19D31" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW_GR" Role="FromRole_assoc_0B2384D3C3A285AA70A356A309F19D31"/>
+                    <End EntitySet="zxpap0001_DeliveryNote_Image" Role="ToRole_assoc_0B2384D3C3A285AA70A356A309F19D31"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_B57A025FF43070F7ADBAE8F21E9434D2" Association="ZXPAP0001A_SRV.assoc_B57A025FF43070F7ADBAE8F21E9434D2" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW_GR" Role="FromRole_assoc_B57A025FF43070F7ADBAE8F21E9434D2"/>
+                    <End EntitySet="ZCDS_HISTORY_GR" Role="ToRole_assoc_B57A025FF43070F7ADBAE8F21E9434D2"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_7B7397397D4AE1AA567DECEF766CBBA8" Association="ZXPAP0001A_SRV.assoc_7B7397397D4AE1AA567DECEF766CBBA8" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZXPAP0001_Delivery" Role="FromRole_assoc_7B7397397D4AE1AA567DECEF766CBBA8"/>
+                    <End EntitySet="zxpap0001_DeliveryNote_Image" Role="ToRole_assoc_7B7397397D4AE1AA567DECEF766CBBA8"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_F95579A05BCE92ABE5767AF2AD0E7C08" Association="ZXPAP0001A_SRV.assoc_F95579A05BCE92ABE5767AF2AD0E7C08" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW_GA" Role="FromRole_assoc_F95579A05BCE92ABE5767AF2AD0E7C08"/>
+                    <End EntitySet="zxpap0001_DeliveryNote_Image" Role="ToRole_assoc_F95579A05BCE92ABE5767AF2AD0E7C08"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_EBB0FA74C430DABD90AFEB2CE413F2C6" Association="ZXPAP0001A_SRV.assoc_EBB0FA74C430DABD90AFEB2CE413F2C6" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW_GR" Role="FromRole_assoc_EBB0FA74C430DABD90AFEB2CE413F2C6"/>
+                    <End EntitySet="ZCDS_COMPOSED_ITEMS" Role="ToRole_assoc_EBB0FA74C430DABD90AFEB2CE413F2C6"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_73DA1DB706702417EA38A07BB56DCBE2" Association="ZXPAP0001A_SRV.assoc_73DA1DB706702417EA38A07BB56DCBE2" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW" Role="FromRole_assoc_73DA1DB706702417EA38A07BB56DCBE2"/>
+                    <End EntitySet="ZCDS_TOPDESK_TICKETS" Role="ToRole_assoc_73DA1DB706702417EA38A07BB56DCBE2"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_5307C70020FBB9F4E2D40438F6DBE25D" Association="ZXPAP0001A_SRV.assoc_5307C70020FBB9F4E2D40438F6DBE25D" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZOPEN_DELIVERY_OVERVIEW_GA" Role="FromRole_assoc_5307C70020FBB9F4E2D40438F6DBE25D"/>
+                    <End EntitySet="ZCDS_TOPDESK_TICKETS" Role="ToRole_assoc_5307C70020FBB9F4E2D40438F6DBE25D"/>
+                </AssociationSet>
+                <FunctionImport Name="GetDepot" ReturnType="ZXPAP0001A_SRV.User" EntitySet="UserSet" m:HttpMethod="GET">
+                    <Parameter Name="Email" Type="Edm.String" Mode="In" MaxLength="241"/>
+                </FunctionImport>
+                <FunctionImport Name="CreateRejectionNotif" ReturnType="ZXPAP0001A_SRV.TopdeskIncident" EntitySet="TopdeskIncidentCollection" m:HttpMethod="GET">
+                    <Parameter Name="Email" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="IncidentType" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="Equipment" Type="Edm.String" Mode="In" MaxLength="18"/>
+                    <Parameter Name="LongText" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="Depot" Type="Edm.String" Mode="In" MaxLength="8"/>
+                    <Parameter Name="SerialNumber" Type="Edm.String" Mode="In" MaxLength="18"/>
+                    <Parameter Name="DeliveryPosnr" Type="Edm.String" Mode="In" MaxLength="6"/>
+                    <Parameter Name="Delivery" Type="Edm.String" Mode="In" MaxLength="10"/>
+                    <Parameter Name="FileContent" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="Name" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="SetDamage" ReturnType="ZXPAP0001A_SRV.FReturn" m:HttpMethod="POST">
+                    <Parameter Name="Depot" Type="Edm.String" Mode="In" MaxLength="8"/>
+                    <Parameter Name="Delivery" Type="Edm.String" Mode="In" MaxLength="10"/>
+                    <Parameter Name="Position" Type="Edm.String" Mode="In" MaxLength="6"/>
+                </FunctionImport>
+                <FunctionImport Name="SetPackingSlip" ReturnType="ZXPAP0001A_SRV.FReturn" m:HttpMethod="POST">
+                    <Parameter Name="Position" Type="Edm.String" Mode="In" MaxLength="6"/>
+                    <Parameter Name="Delivery" Type="Edm.String" Mode="In" MaxLength="10"/>
+                    <Parameter Name="Depot" Type="Edm.String" Mode="In" MaxLength="8"/>
+                </FunctionImport>
+                <FunctionImport Name="GetUserDepots" ReturnType="Collection(ZXPAP0001A_SRV.UserDepot)" EntitySet="UserDepotSet" m:HttpMethod="GET">
+                    <Parameter Name="Username" Type="Edm.String" Mode="In" MaxLength="256"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotations Target="ZXPAP0001A_SRV.ZXPAP0001A_SRV_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="Aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="https://s4-dev.boels.com:443/sap/opu/odata/sap/ZXPAP0001A_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://s4-dev.boels.com:443/sap/opu/odata/sap/ZXPAP0001A_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

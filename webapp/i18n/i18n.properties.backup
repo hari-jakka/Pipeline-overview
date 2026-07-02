@@ -1,0 +1,18 @@
+appTitle=Pipeline Overview
+OrderDocItem=Order document
+CreatedBy=Created by
+CreatedOn=Created on
+Material=Material
+OpenQty=Open quantity
+ExpectedDlvDate=Expected delivery date
+Status=Status
+ReferenceDocument=Reference document
+ReferenceDocumentItem=Item
+Subgroup=Subgroup
+Depot=Depot
+
+#XFLD,51
+Delivery-Display.flpTitle=Pipeline Overview
+
+#XFLD,51
+Delivery-Display.flpSubtitle=Pipeline Overview
